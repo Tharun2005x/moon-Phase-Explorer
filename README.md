@@ -1,0 +1,144 @@
+# 🌙 Moon Phase Tracker
+
+A full-stack web API that calculates the moon’s phase for any given date and returns both a **text label** and a **visual moon illustration**.  
+Built with **Python, Flask, Ephem, SQLAlchemy, JWT Authentication, and Matplotlib** — this project demonstrates backend API design, database usage, and dynamic image generation.
+
+---
+
+## 🚀 Features
+
+✅ Register and login with secure authentication (JWT tokens)  
+✅ Users can request moon phase for a specific date  
+✅ API returns:
+- **Phase name** (e.g., Full Moon, Waning Crescent)
+- **Illumination percentage**
+- **Encoded image of the moon phase**  
+✅ User calculation tracking stored in database  
+✅ Visual output generated with Matplotlib
+
+---
+
+## 🧠 How It Works
+
+1. **User registers** with a username and password  
+2. **Login returns a token** for authenticated API requests  
+3. Users make a `POST` request to `/get-moon-phase` with a date  
+4. The server uses the `ephem` astronomy library to compute the moon’s phase  
+5. Matplotlib draws the moon shape based on phase percentage  
+6. The API returns JSON with the phase, illumination, and an image as Base64
+
+---
+
+## 📌 Tech Stack
+
+| Layer | Technologies |
+|-------|--------------|
+| Backend | Python, Flask |
+| Authentication | JWT |
+| Astronomy calculations | Ephem |
+| Graphics | Matplotlib |
+| Database | SQLite with SQLAlchemy |
+
+---
+
+## 📥 Installation
+
+**1. Clone the repository**
+```bash
+
+git clone https://github.com/KollipakulaNikhil/moon-phase-tracker.git
+cd moon-phase-tracker
+
+2. Create & activate Python venv
+
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+venv\Scripts\activate     # Windows
+
+3. Install dependencies
+
+pip install -r requirements.txt
+
+
+4. Run the app
+
+python app.py
+
+
+App will start at http://127.0.0.1:5000.
+
+🛠 API Endpoints
+🟢 Register
+POST /register
+Content-Type: application/json
+
+{
+  "username": "yourusername",
+  "password": "yourpassword"
+}
+
+🔑 Login
+POST /login
+Content-Type: application/json
+
+{
+  "username": "yourusername",
+  "password": "yourpassword"
+}
+
+
+Response
+
+{
+  "token": "<JWT Token>",
+  "username": "...",
+  "calculations": 0,
+  "last_login": "..."
+}
+
+🌙 Get Moon Phase
+POST /get-moon-phase
+Content-Type: application/json
+Authorization: Bearer <JWT Token>
+
+{
+  "date": "YYYY-MM-DD"
+}
+
+
+Response
+
+{
+  "phase_name": "Waxing Crescent",
+  "illumination": 23.4,
+  "moon_image": "<Base64 PNG>",
+  "calculations": 1
+}
+
+📷 Example Output
+
+Phase name, illumination %, and an image of the moon for the requested date.
+You can convert the Base64 string to an image with any online tool or viewer.
+
+💡 What You’ll Learn
+
+✔ Secure token-based authentication
+✔ Database persistence with SQLAlchemy
+✔ Working with astronomical data using ephem
+✔ Dynamic image generation with Matplotlib
+✔ REST API design in Flask
+
+🧩 Possible Enhancements
+
+✅ Deploy to cloud (Render / Heroku)
+✅ Add frontend interface
+✅ Support custom timezones
+✅ Return a downloadable image file
+
+📚 References
+
+ephem astronomy calculations
+
+Flask JWT authentication
+
+Matplotlib plotting basics
